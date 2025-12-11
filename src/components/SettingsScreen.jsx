@@ -173,6 +173,35 @@ export default function SettingsScreen({
           </label>
         </div>
 
+        <button
+  className="test-light-button"
+  onClick={async () => {
+    try {
+      const res = await fetch("/.netlify/functions/govee-event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "TEST",
+          apiKey: settings.goveeApiKey,
+          deviceId: settings.goveeDeviceId,
+          model: settings.goveeDeviceModel,
+        }),
+      });
+
+      if (res.ok) {
+        alert("Lights test sent! They should turn BLUE briefly.");
+      } else {
+        alert("Failed to send test event. Check your API key and device info.");
+      }
+    } catch (err) {
+      alert("Network error: cannot reach Govee function.");
+    }
+  }}
+>
+  Test Lights (Blue Flash)
+</button>
+
+
         <p className="settings-help">
           Your API key and device info are used only from this browser to talk
           to your own Govee account.
